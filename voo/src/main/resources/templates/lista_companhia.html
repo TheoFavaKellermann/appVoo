@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Formulário de Companhia</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <h1>Companhia</h1>
+    <a href="/companhias/novo">Nova Companhia</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>Data Criação</th>
+                <th>Ações</th>
+                <th>Voos</th> <!-- Coluna para os voos -->
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="companhia : ${companhias}">
+                <td th:text="${companhia.id}"></td>
+                <td th:text="${companhia.nome}"></td>
+                <td th:text="${companhia.dataCriacao}"></td>
+                <td>
+                    <a href="@{/companhia/{id}/editar(id=${companhia.id})}">Editar</a>
+                    <a href="@{/companhia/{id}/deletar(id=${companhia.id})}">Deletar</a>
+                    <!DOCTYPE html>
+                    <html xmlns:th="http://www.thymeleaf.org">
+
+                    <head>
+                        <title>Formulário de Piloto</title>
+                        <link rel="stylesheet" href="/css/style.css">
+                    </head>
+
+                    <body>
+                        <h1>Companhias</h1>
+                        <a href="/companhias/novo">Novo Mãe</a>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Nome</th>
+                                    <th>Data Nascimento</th>
+                                    <th>Ações</th>
+                                    <th>Voos</th> <!-- Coluna para os voos -->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="companhia : ${companhias}">
+                                    <td th:text="${companhia.id}"></td>
+                                    <td th:text="${companhia.nome}"></td>
+                                    <td th:text="${companhia.dataCriacao}"></td>
+                                    <td>
+                                        <a href="@{/companhia/{id}/editar(id=${companhia.id})}">Editar</a>
+                                        <a href="@{/companhia/{id}/deletar(id=${companhia.id})}">Deletar</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <a href="/">Home</a>
+                    </body>
+
+                    </html>

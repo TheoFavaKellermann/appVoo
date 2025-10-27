@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulário de Piloto</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1>Pilotos</h1>
+    <a href="/pilotos/novo">Novo Piloto</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>Salário</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="piloto : ${piloto}">
+                <td th:text="${piloto.id}"></td>
+                <td th:text="${piloto.nome}"></td>
+                <td th:text="${piloto.salario}"></td>
+                <td>
+                    <a href="@{/pilotos/{id}/editar(id=${piloto.id})}">Editar</a>
+                    <a href="@{/pilotos/{id}/deletar(id=${piloto.id})}">Deletar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <a href="/">Home</a>
+</body>
+</html>

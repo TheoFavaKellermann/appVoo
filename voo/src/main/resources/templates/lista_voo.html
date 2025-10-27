@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xlmns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Voos</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1>Voos</h1>
+    <a href="/companhias/novo">Nova Companhia</a>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Data de Criação</th>
+                <th>Ações</th>
+                <th>Voos</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="companhia: ${companhia}">
+                <td th:text="${companhia.id}"></td>
+                <td th:text="${companhia.nome}"></td>
+                <td th:text="${companhia.dataCriacao}"></td>
+                <td>
+
+                    <a th:href="@{/companhia/{id}/editar(id+${companhia.id})}">Editar</a>
+                    <a th:href="@{/companhia/{id}/delete(id+${companhia.id})}">Deletar</a>
+                    </td>
+
+                    <select th:if="${companhia.voo != null}">
+                        <option th:each="voo : ${companhia.voo}" th:value="${voo.id}"></option>
+                    </select>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <a href="/">Home</a>
+    
+</body>
+</html>

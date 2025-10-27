@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Formulario Voo</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1 th:text="${voo.id != null} ? 'Editar Voo' : 'Novo Voo'"></h1>
+    <form th:action="@{/voo}" th:object="${voo}" method="post">
+        <input type="hidden" th:if="${voo != null}" th:field="*{id}" />
+
+        <div class="form-group">
+
+            <label for="data">Data do Voo:</label>
+            <input type="date" id="data" th:field="*{data}" required>
+        </div>
+
+        <div class="form-group">
+
+            <label for="passageiros">Passageiros:</label>
+        <input type="int" id="passageiros" th:field="*{passageiros}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="companhia">Companhia:</label>
+            <select id="companhia" th:field="*{companhia.id}">
+                <option th:each="companhia : ${companhia}" th:value="${companhia.id}" th:text="${companhia.nome}"></option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="piloto">Piloto:</label>
+            <select id="piloto" th:field="*{piloto.id}">
+                <option th:each="piloto : ${piloto}" th:value="${piloto.id}" th:text="${piloto.nome}"></option>
+            </select>
+        </div>
+
+        <button type="submit" th:text="${voo.id != null} ? 'Atualizar' : 'Salvar'">Salvar</button>
+    </form>
+    <a href="/voo">Voltar</a>
+    
+</body>
+</html>

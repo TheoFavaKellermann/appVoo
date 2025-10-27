@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulário de Piloto</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1 th:text="${piloto.id != null} ? 'Editar Piloto' : 'Novo Piloto'">Formulário de Piloto</h1>
+  <form th:action="@{/pilotos}" th:object="${piloto}" method="post">
+    <input type="hidden" th:if="${piloto.id !=null}" th:field="*{id}" />
+    <div class="form-group">
+
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" th:field="*{nome}" required>
+    </div>
+    <div class="form-group">
+
+        <label for="salario">Salário:</label>
+        <input type="double" id="salario" th:field="*{salario}" required>
+    </div>
+    <div class="form-group">
+
+        <label for="nascimento">Data de Nascimento:</label>
+        <input type="date" id="nascimento" th:field="*{nascimento}" required>
+    </div>
+
+    <button type="submit" th:text="${piloto.id !=null} ? 'Atualizar' : 'Salvar'">Salvar</button>
+  </form>
+  <a href="/pilotos">Voltar</a>
+</body>
+</html>
